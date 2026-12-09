@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ticket Calc" />
+  <meta name="theme-color" content="#0F0F10" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>Ticket Calculator</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #18181a;
+      --surface-elevated: #222225;
+      --surface-pill: #2a2a2e;
+      --border: #2a2a2e;
+      --border-strong: #3a3a40;
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a8;
+      --text-muted: #707078;
+      --accent: #ffffff;
+      --accent-ink: #0f0f10;
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.32);
+      --coral: #fb7185;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-card: 22px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Top Navigation Strip */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mono-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .pill-toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .pill-toggle button[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Hero Header */
+    .hero {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .hero p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Main Editorial Card (like INDEXX card in reference) */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .panel-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .panel-section {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-section:last-child {
+      border-bottom: 0;
+    }
+
+    .micro-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--surface-pill);
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+    }
+
+    .micro-tag.inverted {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .micro-tag.warn {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .val-positive { color: var(--green) !important; }
+    .val-muted { color: var(--text-muted) !important; }
+
+    /* KPI Readout Block */
+    .kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-size: 38px;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value .unit {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta.positive {
+      color: var(--green);
+      background: var(--green-dim);
+      border-color: var(--green-border);
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kpi-mini-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .kpi-mini-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Burn Progress */
+    .burn-wrap {
+      margin-top: 12px;
+    }
+
+    .burn-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .burn-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-pill);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .burn-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: var(--radius-pill);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .burn-fill.caution { background: var(--amber); }
+    .burn-fill.over { background: var(--coral); }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .input-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .input-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-prefix,
+    .field-suffix {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .field-prefix { left: 14px; }
+    .field-suffix { right: 14px; font-size: 12px; }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 14px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.15s ease;
+      -webkit-appearance: none;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--green);
+    }
+
+    .has-prefix { padding-left: 30px !important; }
+    .has-suffix { padding-right: 46px !important; }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn:active {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Slider */
+    .slider-wrap {
+      margin-top: 10px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-pill);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline SVG Chart */
+    .chart-box {
+      width: 100%;
+      height: 170px;
+      margin-top: 6px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Numbered Hairline List (matches "HOW IT WORKS" 01-06 style in reference) */
+    .section-heading {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 26px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .numbered-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .numbered-row {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 13px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .numbered-row:hover {
+      color: var(--text);
+    }
+
+    .numbered-row.is-active {
+      color: var(--text);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .num-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .numbered-row.is-active .num-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .numbered-row.is-active .row-title {
+      font-weight: 700;
+    }
+
+    .row-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-right {
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-rate {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .row-bonus {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .numbered-row.is-active .row-bonus {
+      color: var(--text-secondary);
+    }
+
+    /* Crew Cards */
+    .crew-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .crew-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .crew-name-input {
+      background: transparent !important;
+      border: 0 !important;
+      border-bottom: 1px solid transparent !important;
+      border-radius: 0 !important;
+      padding: 2px 0 !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+    }
+
+    .crew-name-input:focus {
+      border-bottom-color: var(--accent) !important;
+    }
+
+    .crew-remove-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .crew-remove-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .crew-mini-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .crew-mini-input {
+      padding: 8px 10px !important;
+      font-size: 15px !important;
+    }
+
+    .btn-outline {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px;
+      border-radius: var(--radius-inner);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Editorial Quote / Takeaway Block (like "SAY THIS" in reference) */
+    .editorial-block {
+      margin-top: 28px;
+    }
+
+    .editorial-quote {
+      margin: 8px 0 0;
+      font-size: 24px;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .editorial-footer {
+      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .text-link-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      padding: 4px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-link-btn:hover {
+      color: var(--text);
+    }
+
+    /* Inline White Action Pill (matches "-> Open it" pill in reference) */
+    .action-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-pill {
+      appearance: none;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .action-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translate(-50%, -12px);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="mono-index" id="topIndex">01/02</div>
+      <div class="top-actions">
+        <div class="pill-toggle" role="tablist" aria-label="Calculator Mode">
+          <button id="modeSingleBtn" type="button" role="tab" aria-selected="true">Single</button>
+          <button id="modeCrewBtn" type="button" role="tab" aria-selected="false">Crew</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Title -->
+    <section class="hero">
+      <div class="eyebrow">INSTALL OPERATIONS · OFFLINE READY</div>
+      <h1>Ticket Calculator</h1>
+      <p>Enter ticket price, hourly rate, and hours to see <strong>effective pay and bonus</strong>. Base wages are always guaranteed.</p>
+    </section>
+
+    <!-- Primary Output Card -->
+    <section class="panel-card" aria-label="Calculated Results">
+      <div class="panel-header">
+        <div class="panel-brand">
+          <span class="panel-dot">$</span>
+          <span>TICKET · payout</span>
+        </div>
+        <div class="panel-meta" id="breakEvenMeta">BE 100.0h</div>
+      </div>
+
+      <!-- Effective Rate Section -->
+      <div class="panel-section">
+        <span class="micro-tag inverted" id="statusBadge">IN THE MONEY</span>
+        <div class="kpi-row">
+          <div class="kpi-value" id="effectiveRateValue">$58.33<span class="unit">/hr</span></div>
+          <div class="kpi-delta" id="rateLiftBadge">+$23.33/hr</div>
+        </div>
+        <div class="kpi-sub" id="effectiveRateSub">+66.7% above $35.00/hr base</div>
+      </div>
+
+      <!-- Bonus & Total Section -->
+      <div class="panel-section">
+        <div class="kpi-split">
+          <div>
+            <span class="micro-tag" id="bonusLabel">BONUS AMOUNT</span>
+            <div class="kpi-mini-val" id="bonusAmountValue">$1,400.00</div>
+            <div class="kpi-mini-sub" id="bonusSub">40.0% of ticket left</div>
+          </div>
+          <div>
+            <span class="micro-tag">TOTAL PAYOUT</span>
+            <div class="kpi-mini-val" id="totalPayoutValue">$3,500.00</div>
+            <div class="kpi-mini-sub" id="totalPayoutSub">Base $2,100.00</div>
+          </div>
+        </div>
+
+        <div class="burn-wrap">
+          <div class="burn-head">
+            <span>LABOR BURN VS. TICKET</span>
+            <span id="burnPctLabel">60.0%</span>
+          </div>
+          <div class="burn-track">
+            <div class="burn-fill" id="burnProgressBar" style="width: 60%;"></div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copySummaryBtn" type="button" class="action-pill">→ Copy summary</button>
+          <span class="panel-meta">Base guaranteed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inputs Card -->
+    <section class="panel-card" aria-label="Ticket Inputs">
+      <div class="panel-header">
+        <div class="panel-brand">
+          <span>Inputs</span>
+        </div>
+        <button id="resetBtn" type="button" class="text-link-btn">Reset</button>
+      </div>
+
+      <div class="panel-section">
+        <!-- Ticket Price -->
+        <div class="input-group">
+          <div class="input-label-row">
+            <label for="ticketPriceInput" class="input-label">Ticket Price</label>
+            <span class="input-hint" id="ticketHint">Fixed job pool</span>
+          </div>
+          <div class="field-box">
+            <span class="field-prefix">$</span>
+            <input id="ticketPriceInput" type="number" inputmode="decimal" min="0" step="50" value="3500" class="has-prefix" />
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn ticket-preset" data-ticket-preset="1500">$1.5k</button>
+            <button type="button" class="preset-btn ticket-preset active" data-ticket-preset="3500">$3.5k</button>
+            <button type="button" class="preset-btn ticket-preset" data-ticket-preset="6000">$6k</button>
+            <button type="button" class="preset-btn ticket-preset" data-ticket-preset="10000">$10k</button>
+          </div>
+        </div>
+
+        <!-- SINGLE MODE INPUTS -->
+        <div id="singleInputsPanel">
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="hourlyRateInput" class="input-label">Hourly Rate</label>
+              <span class="input-hint" id="otRateLabel">OT $52.50/hr</span>
+            </div>
+            <div class="field-box">
+              <span class="field-prefix">$</span>
+              <input id="hourlyRateInput" type="number" inputmode="decimal" min="0" step="1" value="35" class="has-prefix has-suffix" />
+              <span class="field-suffix">/hr</span>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn rate-preset" data-rate-preset="25">$25</button>
+              <button type="button" class="preset-btn rate-preset active" data-rate-preset="35">$35</button>
+              <button type="button" class="preset-btn rate-preset" data-rate-preset="45">$45</button>
+              <button type="button" class="preset-btn rate-preset" data-rate-preset="55">$55</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="regHoursInput" class="input-label">Regular Hours</label>
+              <span class="input-hint" id="daysEquivLabel">7.5 days (8h)</span>
+            </div>
+            <div class="field-box">
+              <input id="regHoursInput" type="number" inputmode="decimal" min="0" step="0.5" value="60" class="has-suffix" />
+              <span class="field-suffix">hrs</span>
+            </div>
+            <div class="slider-wrap">
+              <input id="regHoursSlider" type="range" min="1" max="150" step="1" value="60" aria-label="Regular Hours Slider" />
+              <div class="slider-ticks">
+                <span>1h</span>
+                <span id="sliderMidLabel">75h</span>
+                <span id="sliderMaxLabel">150h</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="otHoursInput" class="input-label">Overtime Hours (1.5×)</label>
+              <span class="input-hint">Optional</span>
+            </div>
+            <div class="field-box">
+              <input id="otHoursInput" type="number" inputmode="decimal" min="0" step="0.5" value="0" class="has-suffix" />
+              <span class="field-suffix">hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREW MODE INPUTS -->
+        <div id="crewInputsPanel" class="hidden">
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="splitMethodSelect" class="input-label">Bonus Split Rule</label>
+            </div>
+            <select id="splitMethodSelect">
+              <option value="hours_weight">Hours × Weight</option>
+              <option value="wages">Proportional to Wages</option>
+              <option value="equal">Equal Split</option>
+            </select>
+          </div>
+
+          <div id="crewList"></div>
+
+          <button id="addCrewBtn" type="button" class="btn-outline">+ Add Installer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Mode: Inline SVG Rate Curve -->
+    <section id="chartCard" class="panel-card" aria-label="Effective Rate Curve">
+      <div class="panel-header">
+        <div class="panel-brand"><span>Effective Rate Curve</span></div>
+        <div class="panel-meta">$/hr vs. hours</div>
+      </div>
+      <div class="panel-section">
+        <div id="rateChartBox" class="chart-box"></div>
+      </div>
+    </section>
+
+    <!-- Single Mode: Numbered Completion Scenarios -->
+    <section id="scenarioCard" aria-label="Completion Scenarios">
+      <div class="section-heading">
+        <span>COMPLETION SCENARIOS</span>
+        <span>TAP TO APPLY</span>
+      </div>
+      <div id="scenarioList" class="numbered-list"></div>
+    </section>
+
+    <!-- Crew Mode: Numbered Installer Payout Breakdown -->
+    <section id="crewResultsCard" class="hidden" aria-label="Crew Payout Breakdown">
+      <div class="section-heading">
+        <span>INSTALLER PAYOUTS</span>
+        <span id="crewTotalHoursBadge">80.0 HRS</span>
+      </div>
+      <div id="crewResultsList" class="numbered-list"></div>
+    </section>
+
+    <!-- Editorial Bottom Summary (matches "SAY THIS" / "BEST FOR") -->
+    <section class="editorial-block" aria-label="Quick Takeaway">
+      <div class="eyebrow">AT THIS PACE</div>
+      <p id="editorialQuote" class="editorial-quote">“$58.33/hr effective with a $1,400 bonus.”</p>
+      <div class="editorial-footer">
+        <span>Base guaranteed · No negative balance</span>
+        <span>100% Offline</span>
+      </div>
+    </section>
+  </main>
+
+
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'neff_ticket_calc_v2';
+
+      const DEFAULT_STATE = {
+        mode: 'single',
+        ticketPrice: 3500,
+        hourlyRate: 35,
+        regHours: 60,
+        otHours: 0,
+        splitMethod: 'hours_weight',
+        crew: [
+          { id: 1, name: 'Lead Installer', rate: 45, regHours: 40, otHours: 0, weight: 1.0 },
+          { id: 2, name: 'Helper / #2', rate: 25, regHours: 40, otHours: 0, weight: 1.0 }
+        ],
+        nextCrewId: 3
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      const els = {
+        topIndex: document.getElementById('topIndex'),
+        modeSingleBtn: document.getElementById('modeSingleBtn'),
+        modeCrewBtn: document.getElementById('modeCrewBtn'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+
+        breakEvenMeta: document.getElementById('breakEvenMeta'),
+        statusBadge: document.getElementById('statusBadge'),
+        effectiveRateValue: document.getElementById('effectiveRateValue'),
+        rateLiftBadge: document.getElementById('rateLiftBadge'),
+        effectiveRateSub: document.getElementById('effectiveRateSub'),
+        bonusLabel: document.getElementById('bonusLabel'),
+        bonusAmountValue: document.getElementById('bonusAmountValue'),
+        bonusSub: document.getElementById('bonusSub'),
+        totalPayoutValue: document.getElementById('totalPayoutValue'),
+        totalPayoutSub: document.getElementById('totalPayoutSub'),
+        burnPctLabel: document.getElementById('burnPctLabel'),
+        burnProgressBar: document.getElementById('burnProgressBar'),
+
+        ticketPriceInput: document.getElementById('ticketPriceInput'),
+        hourlyRateInput: document.getElementById('hourlyRateInput'),
+        regHoursInput: document.getElementById('regHoursInput'),
+        regHoursSlider: document.getElementById('regHoursSlider'),
+        otHoursInput: document.getElementById('otHoursInput'),
+        otRateLabel: document.getElementById('otRateLabel'),
+        daysEquivLabel: document.getElementById('daysEquivLabel'),
+        sliderMidLabel: document.getElementById('sliderMidLabel'),
+        sliderMaxLabel: document.getElementById('sliderMaxLabel'),
+
+        singleInputsPanel: document.getElementById('singleInputsPanel'),
+        crewInputsPanel: document.getElementById('crewInputsPanel'),
+        splitMethodSelect: document.getElementById('splitMethodSelect'),
+        crewList: document.getElementById('crewList'),
+        addCrewBtn: document.getElementById('addCrewBtn'),
+
+        chartCard: document.getElementById('chartCard'),
+        rateChartBox: document.getElementById('rateChartBox'),
+        scenarioCard: document.getElementById('scenarioCard'),
+        scenarioList: document.getElementById('scenarioList'),
+        crewResultsCard: document.getElementById('crewResultsCard'),
+        crewResultsList: document.getElementById('crewResultsList'),
+        crewTotalHoursBadge: document.getElementById('crewTotalHoursBadge'),
+        editorialQuote: document.getElementById('editorialQuote'),
+        toast: document.getElementById('toast')
+      };
+
+      function fmtCurrency(val, decimals) {
+        const d = typeof decimals === 'number' ? decimals : 2;
+        const safe = Number.isFinite(val) ? val : 0;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        }).format(safe);
+      }
+
+      function fmtNum(val, decimals) {
+        const safe = Number.isFinite(val) ? val : 0;
+        return safe.toFixed(typeof decimals === 'number' ? decimals : 1);
+      }
+
+      function parseSafe(val) {
+        const n = parseFloat(val);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 1800);
+      }
+
+      function calcSingle() {
+        const ticket = parseSafe(state.ticketPrice);
+        const rate = parseSafe(state.hourlyRate);
+        const regH = parseSafe(state.regHours);
+        const otH = parseSafe(state.otHours);
+        const totalHours = regH + otH;
+
+        const baseWages = regH * rate + otH * rate * 1.5;
+        const rawDiff = ticket - baseWages;
+        const bonus = Math.max(0, rawDiff);
+        const totalPayout = baseWages + bonus;
+        const effectiveRate = totalHours > 0 ? totalPayout / totalHours : 0;
+        const blendedBaseRate = totalHours > 0 ? baseWages / totalHours : rate;
+        const liftPerHr = totalHours > 0 ? effectiveRate - blendedBaseRate : 0;
+        const liftPct = blendedBaseRate > 0 ? (liftPerHr / blendedBaseRate) * 100 : 0;
+        const breakEvenHours = rate > 0 ? ticket / rate : 0;
+        const burnPct = ticket > 0 ? (baseWages / ticket) * 100 : (baseWages > 0 ? 100 : 0);
+
+        return {
+          ticket, rate, regH, otH, totalHours,
+          baseWages, rawDiff, bonus, totalPayout,
+          effectiveRate, blendedBaseRate, liftPerHr, liftPct,
+          breakEvenHours, burnPct
+        };
+      }
+
+      function calcCrew() {
+        const ticket = parseSafe(state.ticketPrice);
+        const rows = state.crew.map(function (member) {
+          const rate = parseSafe(member.rate);
+          const regH = parseSafe(member.regHours);
+          const otH = parseSafe(member.otHours);
+          const weight = parseSafe(member.weight);
+          const totalH = regH + otH;
+          const basePay = regH * rate + otH * rate * 1.5;
+          return {
+            id: member.id,
+            name: member.name,
+            rate, regH, otH, weight, totalH, basePay
+          };
+        });
+
+        const totalHours = rows.reduce(function (s, r) { return s + r.totalH; }, 0);
+        const totalBaseWages = rows.reduce(function (s, r) { return s + r.basePay; }, 0);
+        const rawDiff = ticket - totalBaseWages;
+        const bonusPool = Math.max(0, rawDiff);
+        const totalPayout = totalBaseWages + bonusPool;
+
+        let totalUnits = 0;
+        if (state.splitMethod === 'hours_weight') {
+          totalUnits = rows.reduce(function (s, r) { return s + r.totalH * r.weight; }, 0);
+        } else if (state.splitMethod === 'wages') {
+          totalUnits = totalBaseWages;
+        } else {
+          totalUnits = rows.length;
+        }
+
+        const detailed = rows.map(function (r) {
+          let share = 0;
+          if (totalUnits > 0) {
+            if (state.splitMethod === 'hours_weight') share = (r.totalH * r.weight) / totalUnits;
+            else if (state.splitMethod === 'wages') share = r.basePay / totalUnits;
+            else share = 1 / totalUnits;
+          }
+          const bonusShare = bonusPool * share;
+          const totalPay = r.basePay + bonusShare;
+          const effRate = r.totalH > 0 ? totalPay / r.totalH : 0;
+          return Object.assign({}, r, { share, bonusShare, totalPay, effRate });
+        });
+
+        const blendedEffectiveRate = totalHours > 0 ? totalPayout / totalHours : 0;
+        const blendedBaseRate = totalHours > 0 ? totalBaseWages / totalHours : 0;
+        const liftPerHr = totalHours > 0 ? blendedEffectiveRate - blendedBaseRate : 0;
+        const liftPct = blendedBaseRate > 0 ? (liftPerHr / blendedBaseRate) * 100 : 0;
+        const breakEvenCrewHours = blendedBaseRate > 0 ? ticket / blendedBaseRate : 0;
+        const burnPct = ticket > 0 ? (totalBaseWages / ticket) * 100 : (totalBaseWages > 0 ? 100 : 0);
+
+        return {
+          ticket, rows: detailed, totalHours, totalBaseWages,
+          rawDiff, bonusPool, totalPayout,
+          blendedEffectiveRate, blendedBaseRate, liftPerHr, liftPct,
+          breakEvenCrewHours, burnPct
+        };
+      }
+
+      function renderSvgChart(m) {
+        const w = 360;
+        const h = 160;
+        const padL = 42;
+        const padR = 14;
+        const padT = 14;
+        const padB = 26;
+        const innerW = w - padL - padR;
+        const innerH = h - padT - padB;
+
+        const be = m.breakEvenHours > 0 ? m.breakEvenHours : 80;
+        const maxHrs = Math.max(40, Math.ceil(Math.max(be * 1.35, m.totalHours * 1.25) / 5) * 5);
+        const minHrs = Math.max(4, Math.floor(maxHrs * 0.18));
+
+        const pts = [];
+        const steps = 28;
+        for (let i = 0; i <= steps; i++) {
+          const hrs = minHrs + (i / steps) * (maxHrs - minHrs);
+          const wages = hrs * m.rate;
+          const payout = Math.max(wages, m.ticket);
+          const eff = hrs > 0 ? payout / hrs : 0;
+          pts.push({ hrs: hrs, eff: eff });
+        }
+
+        const maxYVal = Math.max.apply(null, pts.map(function (p) { return p.eff; }).concat([m.rate * 1.2, 10]));
+        const minYVal = Math.max(0, Math.min(m.rate * 0.65, maxYVal * 0.2));
+        const ySpan = Math.max(1, maxYVal - minYVal);
+
+        function xMap(hrs) {
+          return padL + ((hrs - minHrs) / Math.max(1, maxHrs - minHrs)) * innerW;
+        }
+        function yMap(val) {
+          return padT + innerH - ((val - minYVal) / ySpan) * innerH;
+        }
+
+        const pathD = pts.map(function (p, i) {
+          return (i === 0 ? 'M' : 'L') + xMap(p.hrs).toFixed(1) + ',' + yMap(p.eff).toFixed(1);
+        }).join(' ');
+
+        const areaD = pathD +
+          ' L' + xMap(pts[pts.length - 1].hrs).toFixed(1) + ',' + (padT + innerH).toFixed(1) +
+          ' L' + xMap(pts[0].hrs).toFixed(1) + ',' + (padT + innerH).toFixed(1) + ' Z';
+
+        const baseY = yMap(m.rate);
+        const clampedHrs = Math.min(maxHrs, Math.max(minHrs, m.totalHours || minHrs));
+        const activeX = xMap(clampedHrs);
+        const activeY = yMap(Math.min(maxYVal, Math.max(minYVal, m.effectiveRate || m.rate)));
+
+        const yTicks = [minYVal, minYVal + ySpan * 0.5, maxYVal];
+        const xTicks = [minHrs, Math.round((minHrs + maxHrs) / 2), maxHrs];
+
+        const gridLines = yTicks.map(function (val) {
+          const yy = yMap(val).toFixed(1);
+          return '<line x1="' + padL + '" y1="' + yy + '" x2="' + (w - padR) + '" y2="' + yy + '" stroke="#26262a" stroke-width="1" />' +
+            '<text x="' + (padL - 8) + '" y="' + (Number(yy) + 3.5) + '" text-anchor="end" fill="#707078" font-family="SF Mono, ui-monospace, monospace" font-size="10">$' + Math.round(val) + '</text>';
+        }).join('');
+
+        const xLabels = xTicks.map(function (hrs) {
+          const xx = xMap(hrs).toFixed(1);
+          return '<text x="' + xx + '" y="' + (h - 6) + '" text-anchor="middle" fill="#707078" font-family="SF Mono, ui-monospace, monospace" font-size="10">' + Math.round(hrs) + 'h</text>';
+        }).join('');
+
+        els.rateChartBox.innerHTML =
+          '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+            '<defs>' +
+              '<linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#34d399" stop-opacity="0.24" />' +
+                '<stop offset="100%" stop-color="#34d399" stop-opacity="0.0" />' +
+              '</linearGradient>' +
+            '</defs>' +
+            gridLines +
+            xLabels +
+            '<line x1="' + padL + '" y1="' + baseY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + baseY.toFixed(1) + '" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 4" />' +
+            '<path d="' + areaD + '" fill="url(#curveGrad)" />' +
+            '<path d="' + pathD + '" fill="none" stroke="#34d399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<line x1="' + activeX.toFixed(1) + '" y1="' + activeY.toFixed(1) + '" x2="' + activeX.toFixed(1) + '" y2="' + (padT + innerH) + '" stroke="#34d399" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 3" />' +
+            '<circle cx="' + activeX.toFixed(1) + '" cy="' + activeY.toFixed(1) + '" r="5.5" fill="#ffffff" stroke="#34d399" stroke-width="2.5" />' +
+          '</svg>';
+      }
+
+      function renderScenarios(m) {
+        const baseH = m.regH > 0 ? m.regH : 40;
+        const rows = [
+          { label: 'Fast finish (-25%)', hours: Math.max(1, Math.round(baseH * 0.75 * 2) / 2) },
+          { label: 'Ahead of pace (-10%)', hours: Math.max(1, Math.round(baseH * 0.9 * 2) / 2) },
+          { label: 'Current hours', hours: m.regH, isCurrent: true },
+          { label: 'Slower pace (+15%)', hours: Math.max(1, Math.round(baseH * 1.15 * 2) / 2) }
+        ];
+
+        if (m.breakEvenHours > 0) {
+          rows.push({
+            label: 'Break-even point',
+            hours: Math.round(m.breakEvenHours * 10) / 10
+          });
+        }
+
+        els.scenarioList.innerHTML = rows.map(function (r, idx) {
+          const totalH = r.hours + m.otH;
+          const basePay = r.hours * m.rate + m.otH * m.rate * 1.5;
+          const bonus = Math.max(0, m.ticket - basePay);
+          const total = basePay + bonus;
+          const eff = totalH > 0 ? total / totalH : 0;
+          const num = String(idx + 1).padStart(2, '0');
+
+          return (
+            '<button type="button" class="numbered-row ' + (r.isCurrent ? 'is-active' : '') + '" data-scenario-hours="' + r.hours + '">' +
+              '<div class="row-left">' +
+                '<span class="num-badge">' + num + '</span>' +
+                '<div>' +
+                  '<div class="row-title">' + r.label + '</div>' +
+                  '<div class="row-sub">' + fmtNum(totalH, 1) + 'h · Base ' + fmtCurrency(basePay, 0) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="row-right">' +
+                '<div class="row-rate">' + fmtCurrency(eff) + '/hr</div>' +
+                '<div class="row-bonus ' + (bonus > 0 ? 'val-positive' : '') + '">+' + fmtCurrency(bonus, 0) + ' bonus</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderCrewInputs() {
+        els.crewList.innerHTML = state.crew.map(function (member) {
+          const safeName = String(member.name || '').replace(/"/g, '&quot;');
+          return (
+            '<div class="crew-card" data-crew-id="' + member.id + '">' +
+              '<div class="crew-card-top">' +
+                '<input type="text" data-field="name" value="' + safeName + '" class="crew-name-input" aria-label="Installer name" />' +
+                (state.crew.length > 1
+                  ? '<button type="button" class="crew-remove-btn" data-remove-crew="' + member.id + '">Remove</button>'
+                  : '') +
+              '</div>' +
+              '<div class="crew-grid">' +
+                '<div>' +
+                  '<label class="crew-mini-label">Rate $/hr</label>' +
+                  '<input type="number" inputmode="decimal" min="0" step="1" data-field="rate" value="' + member.rate + '" class="crew-mini-input" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="crew-mini-label">Reg Hours</label>' +
+                  '<input type="number" inputmode="decimal" min="0" step="0.5" data-field="regHours" value="' + member.regHours + '" class="crew-mini-input" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="crew-mini-label">OT Hours</label>' +
+                  '<input type="number" inputmode="decimal" min="0" step="0.5" data-field="otHours" value="' + member.otHours + '" class="crew-mini-input" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="crew-mini-label">Weight</label>' +
+                  '<input type="number" inputmode="decimal" min="0" step="0.1" data-field="weight" value="' + member.weight + '" class="crew-mini-input" />' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderCrewResults(c) {
+        els.crewTotalHoursBadge.textContent = fmtNum(c.totalHours, 1) + ' HRS';
+        els.crewResultsList.innerHTML = c.rows.map(function (r, idx) {
+          const num = String(idx + 1).padStart(2, '0');
+          return (
+            '<div class="numbered-row is-active" style="cursor:default;">' +
+              '<div class="row-left">' +
+                '<span class="num-badge">' + num + '</span>' +
+                '<div>' +
+                  '<div class="row-title">' + (r.name || 'Installer') + '</div>' +
+                  '<div class="row-sub">' + fmtNum(r.totalH, 1) + 'h · Base ' + fmtCurrency(r.basePay, 0) + ' + ' + fmtCurrency(r.bonusShare, 0) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="row-right">' +
+                '<div class="row-rate">' + fmtCurrency(r.effRate) + '/hr</div>' +
+                '<div class="row-bonus">' + fmtCurrency(r.totalPay, 0) + ' total</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function syncPresetButtons() {
+        document.querySelectorAll('.ticket-preset').forEach(function (btn) {
+          const val = parseSafe(btn.getAttribute('data-ticket-preset'));
+          btn.classList.toggle('active', Math.abs(val - state.ticketPrice) < 0.01);
+        });
+        document.querySelectorAll('.rate-preset').forEach(function (btn) {
+          const val = parseSafe(btn.getAttribute('data-rate-preset'));
+          btn.classList.toggle('active', Math.abs(val - state.hourlyRate) < 0.01);
+        });
+      }
+
+      function updateSliderBounds(breakEvenHours) {
+        const dynamicMax = Math.max(80, Math.ceil((breakEvenHours * 1.5) / 10) * 10, Math.ceil(state.regHours / 10) * 10);
+        const clampedMax = Math.min(dynamicMax, 1000);
+        els.regHoursSlider.max = String(clampedMax);
+        els.regHoursSlider.value = String(Math.min(state.regHours, clampedMax));
+        els.sliderMidLabel.textContent = Math.round(clampedMax / 2) + 'h';
+        els.sliderMaxLabel.textContent = clampedMax + 'h';
+      }
+
+      function render() {
+        const isSingle = state.mode === 'single';
+
+        els.topIndex.textContent = isSingle ? '01/02' : '02/02';
+        els.modeSingleBtn.setAttribute('aria-selected', String(isSingle));
+        els.modeCrewBtn.setAttribute('aria-selected', String(!isSingle));
+
+        els.singleInputsPanel.classList.toggle('hidden', !isSingle);
+        els.crewInputsPanel.classList.toggle('hidden', isSingle);
+        els.chartCard.classList.toggle('hidden', !isSingle);
+        els.scenarioCard.classList.toggle('hidden', !isSingle);
+        els.crewResultsCard.classList.toggle('hidden', isSingle);
+
+        syncPresetButtons();
+
+        if (isSingle) {
+          const m = calcSingle();
+          els.breakEvenMeta.textContent = 'BE ' + fmtNum(m.breakEvenHours, 1) + 'h';
+          els.effectiveRateValue.innerHTML = fmtCurrency(m.effectiveRate) + '<span class="unit">/hr</span>';
+          els.rateLiftBadge.textContent = (m.liftPerHr >= 0 ? '+' : '') + fmtCurrency(m.liftPerHr) + '/hr';
+          els.rateLiftBadge.className = 'kpi-delta' + (m.liftPerHr > 0.005 ? ' positive' : '');
+          els.effectiveRateSub.textContent = m.totalHours > 0
+            ? '+' + fmtNum(m.liftPct, 1) + '% above ' + fmtCurrency(m.blendedBaseRate) + '/hr base'
+            : 'Enter hours worked to calculate rate';
+
+          els.bonusLabel.textContent = 'BONUS AMOUNT';
+          els.bonusAmountValue.textContent = fmtCurrency(m.bonus);
+          els.bonusAmountValue.className = 'kpi-mini-val ' + (m.bonus > 0.005 ? 'val-positive' : 'val-muted');
+          if (m.rawDiff > 0.005) {
+            const remPct = m.ticket > 0 ? (m.bonus / m.ticket) * 100 : 0;
+            els.statusBadge.textContent = 'IN THE MONEY';
+            els.statusBadge.className = 'micro-tag inverted';
+            els.bonusSub.textContent = fmtNum(remPct, 1) + '% of ticket left';
+          } else if (Math.abs(m.rawDiff) <= 0.005 && m.ticket > 0) {
+            els.statusBadge.textContent = 'BREAK-EVEN';
+            els.statusBadge.className = 'micro-tag warn';
+            els.bonusSub.textContent = 'Exact ticket burn';
+          } else {
+            els.statusBadge.textContent = 'BASE GUARANTEED';
+            els.statusBadge.className = 'micro-tag warn';
+            els.bonusSub.textContent = 'Over by ' + fmtCurrency(Math.abs(m.rawDiff), 0) + ' · $0 cut';
+          }
+
+          els.totalPayoutValue.textContent = fmtCurrency(m.totalPayout);
+          els.totalPayoutSub.textContent = 'Base ' + fmtCurrency(m.baseWages);
+          els.burnPctLabel.textContent = fmtNum(m.burnPct, 1) + '%';
+          els.burnProgressBar.style.width = Math.min(100, Math.max(0, m.burnPct)).toFixed(1) + '%';
+          els.burnProgressBar.className = 'burn-fill' + (m.burnPct >= 100 ? ' over' : (m.burnPct >= 80 ? ' caution' : ''));
+
+          els.daysEquivLabel.textContent = fmtNum(m.regH / 8, 1) + ' days (8h)';
+          els.otRateLabel.textContent = 'OT ' + fmtCurrency(m.rate * 1.5) + '/hr';
+
+          els.editorialQuote.textContent = m.bonus > 0
+            ? '“' + fmtCurrency(m.effectiveRate) + '/hr effective with a ' + fmtCurrency(m.bonus, 0) + ' bonus.”'
+            : '“Base rate guaranteed at ' + fmtCurrency(m.effectiveRate) + '/hr — $0 bonus.”';
+
+          updateSliderBounds(m.breakEvenHours);
+          renderSvgChart(m);
+          renderScenarios(m);
+        } else {
+          const c = calcCrew();
+          els.breakEvenMeta.textContent = 'BE ' + fmtNum(c.breakEvenCrewHours, 1) + 'h';
+          els.effectiveRateValue.innerHTML = fmtCurrency(c.blendedEffectiveRate) + '<span class="unit">/hr</span>';
+          els.rateLiftBadge.textContent = (c.liftPerHr >= 0 ? '+' : '') + fmtCurrency(c.liftPerHr) + '/hr';
+          els.rateLiftBadge.className = 'kpi-delta' + (c.liftPerHr > 0.005 ? ' positive' : '');
+          els.effectiveRateSub.textContent = c.totalHours > 0
+            ? '+' + fmtNum(c.liftPct, 1) + '% above ' + fmtCurrency(c.blendedBaseRate) + '/hr blended'
+            : 'Enter crew hours to calculate rate';
+
+          els.bonusLabel.textContent = 'BONUS POOL';
+          els.bonusAmountValue.textContent = fmtCurrency(c.bonusPool);
+          els.bonusAmountValue.className = 'kpi-mini-val ' + (c.bonusPool > 0.005 ? 'val-positive' : 'val-muted');
+          if (c.rawDiff > 0.005) {
+            const remPct = c.ticket > 0 ? (c.bonusPool / c.ticket) * 100 : 0;
+            els.statusBadge.textContent = 'IN THE MONEY';
+            els.statusBadge.className = 'micro-tag inverted';
+            els.bonusSub.textContent = fmtNum(remPct, 1) + '% across ' + c.rows.length + ' crew';
+          } else {
+            els.statusBadge.textContent = 'BASE GUARANTEED';
+            els.statusBadge.className = 'micro-tag warn';
+            els.bonusSub.textContent = 'Over by ' + fmtCurrency(Math.abs(c.rawDiff), 0) + ' · $0 cut';
+          }
+
+          els.totalPayoutValue.textContent = fmtCurrency(c.totalPayout);
+          els.totalPayoutSub.textContent = 'Base ' + fmtCurrency(c.totalBaseWages);
+          els.burnPctLabel.textContent = fmtNum(c.burnPct, 1) + '%';
+          els.burnProgressBar.style.width = Math.min(100, Math.max(0, c.burnPct)).toFixed(1) + '%';
+          els.burnProgressBar.className = 'burn-fill' + (c.burnPct >= 100 ? ' over' : (c.burnPct >= 80 ? ' caution' : ''));
+
+          els.editorialQuote.textContent = c.bonusPool > 0
+            ? '“' + fmtCurrency(c.bonusPool, 0) + ' crew bonus pool · ' + fmtCurrency(c.blendedEffectiveRate) + '/hr blended.”'
+            : '“Crew base guaranteed at ' + fmtCurrency(c.totalBaseWages, 0) + ' total.”';
+
+          renderCrewResults(c);
+        }
+
+        saveState();
+      }
+
+      function buildSummaryText() {
+        if (state.mode === 'single') {
+          const m = calcSingle();
+          return [
+            'Ticket Calculator',
+            'Ticket: ' + fmtCurrency(m.ticket),
+            'Rate: ' + fmtCurrency(m.rate) + '/hr | Hours: ' + fmtNum(m.regH, 1) + 'h' + (m.otH > 0 ? ' + ' + fmtNum(m.otH, 1) + 'h OT' : ''),
+            'Base Pay: ' + fmtCurrency(m.baseWages),
+            'Bonus: ' + fmtCurrency(m.bonus),
+            'Total Payout: ' + fmtCurrency(m.totalPayout),
+            'Effective Rate: ' + fmtCurrency(m.effectiveRate) + '/hr (+' + fmtNum(m.liftPct, 1) + '%)',
+            'Break-Even: ' + fmtNum(m.breakEvenHours, 1) + 'h'
+          ].join('\n');
+        } else {
+          const c = calcCrew();
+          const lines = [
+            'Crew Ticket Summary',
+            'Ticket: ' + fmtCurrency(c.ticket) + ' | Total Hours: ' + fmtNum(c.totalHours, 1) + 'h',
+            'Base: ' + fmtCurrency(c.totalBaseWages) + ' | Bonus Pool: ' + fmtCurrency(c.bonusPool),
+            'Blended Effective: ' + fmtCurrency(c.blendedEffectiveRate) + '/hr'
+          ];
+          c.rows.forEach(function (r) {
+            lines.push(r.name + ': ' + fmtNum(r.totalH, 1) + 'h | ' + fmtCurrency(r.totalPay) + ' (' + fmtCurrency(r.effRate) + '/hr)');
+          });
+          return lines.join('\n');
+        }
+      }
+
+      function copySummary() {
+        const text = buildSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Summary copied');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Summary copied');
+        } catch (e) {
+          showToast('Unable to copy');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Sync initial inputs from saved state
+      els.ticketPriceInput.value = state.ticketPrice;
+      els.hourlyRateInput.value = state.hourlyRate;
+      els.regHoursInput.value = state.regHours;
+      els.otHoursInput.value = state.otHours;
+      els.splitMethodSelect.value = state.splitMethod;
+
+      // Listeners
+      els.modeSingleBtn.addEventListener('click', function () {
+        state.mode = 'single';
+        render();
+      });
+
+      els.modeCrewBtn.addEventListener('click', function () {
+        state.mode = 'crew';
+        renderCrewInputs();
+        render();
+      });
+
+      els.copySummaryBtn.addEventListener('click', copySummary);
+
+      els.resetBtn.addEventListener('click', function () {
+        const currentMode = state.mode;
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        state.mode = currentMode;
+        els.ticketPriceInput.value = state.ticketPrice;
+        els.hourlyRateInput.value = state.hourlyRate;
+        els.regHoursInput.value = state.regHours;
+        els.otHoursInput.value = state.otHours;
+        els.splitMethodSelect.value = state.splitMethod;
+        if (state.mode === 'crew') renderCrewInputs();
+        render();
+        showToast('Reset to defaults');
+      });
+
+      els.ticketPriceInput.addEventListener('input', function (e) {
+        state.ticketPrice = parseSafe(e.target.value);
+        render();
+      });
+
+      els.hourlyRateInput.addEventListener('input', function (e) {
+        state.hourlyRate = parseSafe(e.target.value);
+        render();
+      });
+
+      els.regHoursInput.addEventListener('input', function (e) {
+        state.regHours = parseSafe(e.target.value);
+        render();
+      });
+
+      els.regHoursSlider.addEventListener('input', function (e) {
+        state.regHours = parseSafe(e.target.value);
+        els.regHoursInput.value = state.regHours;
+        render();
+      });
+
+      els.otHoursInput.addEventListener('input', function (e) {
+        state.otHours = parseSafe(e.target.value);
+        render();
+      });
+
+      els.splitMethodSelect.addEventListener('change', function (e) {
+        state.splitMethod = e.target.value;
+        render();
+      });
+
+      document.querySelectorAll('.ticket-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = parseSafe(btn.getAttribute('data-ticket-preset'));
+          state.ticketPrice = val;
+          els.ticketPriceInput.value = val;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.rate-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = parseSafe(btn.getAttribute('data-rate-preset'));
+          state.hourlyRate = val;
+          els.hourlyRateInput.value = val;
+          render();
+        });
+      });
+
+      els.scenarioList.addEventListener('click', function (e) {
+        const row = e.target.closest('[data-scenario-hours]');
+        if (!row) return;
+        const hrs = parseSafe(row.getAttribute('data-scenario-hours'));
+        state.regHours = hrs;
+        els.regHoursInput.value = hrs;
+        render();
+      });
+
+      els.addCrewBtn.addEventListener('click', function () {
+        state.crew.push({
+          id: state.nextCrewId++,
+          name: 'Installer #' + (state.crew.length + 1),
+          rate: 30,
+          regHours: 40,
+          otHours: 0,
+          weight: 1.0
+        });
+        renderCrewInputs();
+        render();
+      });
+
+      els.crewList.addEventListener('input', function (e) {
+        const card = e.target.closest('[data-crew-id]');
+        if (!card) return;
+        const id = Number(card.getAttribute('data-crew-id'));
+        const field = e.target.getAttribute('data-field');
+        const member = state.crew.find(function (m) { return m.id === id; });
+        if (!member || !field) return;
+        if (field === 'name') member.name = e.target.value;
+        else member[field] = parseSafe(e.target.value);
+        render();
+      });
+
+      els.crewList.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-remove-crew]');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-remove-crew'));
+        if (state.crew.length <= 1) return;
+        state.crew = state.crew.filter(function (m) { return m.id !== id; });
+        renderCrewInputs();
+        render();
+      });
+
+      renderCrewInputs();
+      render();
+    })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
