@@ -1,0 +1,484 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		29094A8E84A59B0A86638FA6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6058A01D695A88E5EC81A847 /* Assets.xcassets */; };
+		2C2F779CA71FB989C0C62E82 /* InputsPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA6A9ADCCB986602D3497F1 /* InputsPanelView.swift */; };
+		35A97898B545BBB16AA36B69 /* TicketCalcApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42E6A8C2FAB1726FAA7C583B /* TicketCalcApp.swift */; };
+		74D46A6C80E3EFDAFC70C32E /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9114527B79ACBB61B018BD /* Formatters.swift */; };
+		76E345D3C86B9837FC75A7C7 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8591025A65645AEE877DEE08 /* AppTheme.swift */; };
+		7C9BAD95995D4F50EA33C0F9 /* TicketCalcTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C824527F251A5AC6D1A95A /* TicketCalcTests.swift */; };
+		99F48E048A38DD7BF5837C58 /* ScenarioListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F46F688A3EEFE373CFB5052 /* ScenarioListView.swift */; };
+		9BA0A2CBCF6CDDC4185D9954 /* RateChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3797CF26054A77617081A2 /* RateChartView.swift */; };
+		C22E19674520F04A754A7D44 /* Calculations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE20BD4ADC9F33AB00BEFB7 /* Calculations.swift */; };
+		DA6F17F238D8ED8094E7DE24 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8BE5D0BFC804C6A2A27D3A2 /* AppState.swift */; };
+		E0C597DA9E12EE02ED5A392F /* ResultsPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C79A7A6A96789F3BACF068F /* ResultsPanelView.swift */; };
+		FC100474822B1AAF4CBE288C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3505B90CA323F1B0FD700E25 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A3D2F680127A810262FE2120 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F60203E6CDD76A1228E695FB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A801446F2C5AD58E7325A2A8;
+			remoteInfo = TicketCalc;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0DA6A9ADCCB986602D3497F1 /* InputsPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputsPanelView.swift; sourceTree = "<group>"; };
+		1C79A7A6A96789F3BACF068F /* ResultsPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsPanelView.swift; sourceTree = "<group>"; };
+		2E4AE1F9CAFDE0E9FB161920 /* TicketCalc.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TicketCalc.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F46F688A3EEFE373CFB5052 /* ScenarioListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioListView.swift; sourceTree = "<group>"; };
+		3505B90CA323F1B0FD700E25 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		42E6A8C2FAB1726FAA7C583B /* TicketCalcApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketCalcApp.swift; sourceTree = "<group>"; };
+		4D3797CF26054A77617081A2 /* RateChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RateChartView.swift; sourceTree = "<group>"; };
+		52C824527F251A5AC6D1A95A /* TicketCalcTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketCalcTests.swift; sourceTree = "<group>"; };
+		6058A01D695A88E5EC81A847 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6E4F06D195BD701D822858C3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8591025A65645AEE877DEE08 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		8C58C9B1BF495FA8987C4575 /* TicketCalcTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TicketCalcTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9CE20BD4ADC9F33AB00BEFB7 /* Calculations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calculations.swift; sourceTree = "<group>"; };
+		A8BE5D0BFC804C6A2A27D3A2 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		AF9114527B79ACBB61B018BD /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0806E7F10E121E47A33E093C /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				8591025A65645AEE877DEE08 /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		0BECB7370504BAF88532AB03 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2E4AE1F9CAFDE0E9FB161920 /* TicketCalc.app */,
+				8C58C9B1BF495FA8987C4575 /* TicketCalcTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1A02B6A0ED6337F5D6D8CFAE /* TicketCalc */ = {
+			isa = PBXGroup;
+			children = (
+				6058A01D695A88E5EC81A847 /* Assets.xcassets */,
+				6E4F06D195BD701D822858C3 /* Info.plist */,
+				42E6A8C2FAB1726FAA7C583B /* TicketCalcApp.swift */,
+				94B3FF9CDB41CBEDB423C23B /* Models */,
+				0806E7F10E121E47A33E093C /* Theme */,
+				F1AD0484DD87C0D711B5D208 /* Views */,
+			);
+			path = TicketCalc;
+			sourceTree = "<group>";
+		};
+		94B3FF9CDB41CBEDB423C23B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A8BE5D0BFC804C6A2A27D3A2 /* AppState.swift */,
+				9CE20BD4ADC9F33AB00BEFB7 /* Calculations.swift */,
+				AF9114527B79ACBB61B018BD /* Formatters.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C40F9E4BACA5D20483527BC6 = {
+			isa = PBXGroup;
+			children = (
+				1A02B6A0ED6337F5D6D8CFAE /* TicketCalc */,
+				C62656160A020BCB1911D4FC /* TicketCalcTests */,
+				0BECB7370504BAF88532AB03 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C62656160A020BCB1911D4FC /* TicketCalcTests */ = {
+			isa = PBXGroup;
+			children = (
+				52C824527F251A5AC6D1A95A /* TicketCalcTests.swift */,
+			);
+			path = TicketCalcTests;
+			sourceTree = "<group>";
+		};
+		F1AD0484DD87C0D711B5D208 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3505B90CA323F1B0FD700E25 /* ContentView.swift */,
+				0DA6A9ADCCB986602D3497F1 /* InputsPanelView.swift */,
+				4D3797CF26054A77617081A2 /* RateChartView.swift */,
+				1C79A7A6A96789F3BACF068F /* ResultsPanelView.swift */,
+				2F46F688A3EEFE373CFB5052 /* ScenarioListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		51CC06D08DB7F119F49AAE9B /* TicketCalcTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8C5973FDEF2153110B04649 /* Build configuration list for PBXNativeTarget "TicketCalcTests" */;
+			buildPhases = (
+				45212334A5624EFC3E911A4A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FEAF2E688B1EEA5D0F573881 /* PBXTargetDependency */,
+			);
+			name = TicketCalcTests;
+			packageProductDependencies = (
+			);
+			productName = TicketCalcTests;
+			productReference = 8C58C9B1BF495FA8987C4575 /* TicketCalcTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A801446F2C5AD58E7325A2A8 /* TicketCalc */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9F57BC61A55AA00F8CC3218 /* Build configuration list for PBXNativeTarget "TicketCalc" */;
+			buildPhases = (
+				22387B214FB91F18C778ADB8 /* Sources */,
+				4DE97EBB46DFF77E0D18BDF7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TicketCalc;
+			packageProductDependencies = (
+			);
+			productName = TicketCalc;
+			productReference = 2E4AE1F9CAFDE0E9FB161920 /* TicketCalc.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F60203E6CDD76A1228E695FB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 8A5339E4E6525CA9BB02BE55 /* Build configuration list for PBXProject "TicketCalc" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C40F9E4BACA5D20483527BC6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0BECB7370504BAF88532AB03 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A801446F2C5AD58E7325A2A8 /* TicketCalc */,
+				51CC06D08DB7F119F49AAE9B /* TicketCalcTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4DE97EBB46DFF77E0D18BDF7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29094A8E84A59B0A86638FA6 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		22387B214FB91F18C778ADB8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA6F17F238D8ED8094E7DE24 /* AppState.swift in Sources */,
+				76E345D3C86B9837FC75A7C7 /* AppTheme.swift in Sources */,
+				C22E19674520F04A754A7D44 /* Calculations.swift in Sources */,
+				FC100474822B1AAF4CBE288C /* ContentView.swift in Sources */,
+				74D46A6C80E3EFDAFC70C32E /* Formatters.swift in Sources */,
+				2C2F779CA71FB989C0C62E82 /* InputsPanelView.swift in Sources */,
+				9BA0A2CBCF6CDDC4185D9954 /* RateChartView.swift in Sources */,
+				E0C597DA9E12EE02ED5A392F /* ResultsPanelView.swift in Sources */,
+				99F48E048A38DD7BF5837C58 /* ScenarioListView.swift in Sources */,
+				35A97898B545BBB16AA36B69 /* TicketCalcApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		45212334A5624EFC3E911A4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C9BAD95995D4F50EA33C0F9 /* TicketCalcTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FEAF2E688B1EEA5D0F573881 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A801446F2C5AD58E7325A2A8 /* TicketCalc */;
+			targetProxy = A3D2F680127A810262FE2120 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		054F6AF5F7E599737B8FF383 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ticket Calc";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		18292ADC6BF8F573D20CF068 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ticketcalc.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TicketCalc.app/TicketCalc";
+			};
+			name = Debug;
+		};
+		1FADEBA4F0E68FCF30F59480 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = TicketCalc/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ticketcalc.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		542EBD2488513C946A555B4D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = TicketCalc/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ticketcalc.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		90D6A40A72A6176A0F23C609 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ticket Calc";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AAF1166B463C3E7908E85D8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ticketcalc.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TicketCalc.app/TicketCalc";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8A5339E4E6525CA9BB02BE55 /* Build configuration list for PBXProject "TicketCalc" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90D6A40A72A6176A0F23C609 /* Debug */,
+				054F6AF5F7E599737B8FF383 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9F57BC61A55AA00F8CC3218 /* Build configuration list for PBXNativeTarget "TicketCalc" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				542EBD2488513C946A555B4D /* Debug */,
+				1FADEBA4F0E68FCF30F59480 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E8C5973FDEF2153110B04649 /* Build configuration list for PBXNativeTarget "TicketCalcTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18292ADC6BF8F573D20CF068 /* Debug */,
+				AAF1166B463C3E7908E85D8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F60203E6CDD76A1228E695FB /* Project object */;
+}
